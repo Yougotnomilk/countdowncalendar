@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Countdown - Upcoming Events</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Google Identity Services -->
+    <meta name="google-signin-client_id" content="">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#6366f1"/>
+                    <path d="M12 14h16v2H12v-2zm0 4h16v2H12v-2zm0 4h10v2H12v-2z" fill="white"/>
+                    <circle cx="20" cy="20" r="8" stroke="white" stroke-width="2" fill="none"/>
+                </svg>
+            </div>
+            <h1>Calendar Countdown</h1>
+            <p class="subtitle">See how long until your upcoming events</p>
+        </header>
+
+        <main>
+            <section class="login-section" id="login-section">
+                <div class="login-options">
+                    <h2>Connect Your Calendar</h2>
+                    <p class="login-subtitle">Sign in to automatically load your calendars</p>
+                    
+                    <div class="login-buttons">
+                        <button class="login-btn google-login" id="google-login-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                            </svg>
+                            <span>Sign in with Google</span>
+                        </button>
+                        
+                        <button class="login-btn apple-login" id="apple-login-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="#000"/>
+                            </svg>
+                            <span>Sign in with Apple</span>
+                        </button>
+                    </div>
+                    
+                    <div class="divider">
+                        <span>or continue without signing in</span>
+                    </div>
+                    
+                    <button class="manual-btn" id="manual-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                        Enter Calendar URL Manually
+                    </button>
+                </div>
+            </section>
+
+            <section class="manual-section" id="manual-section" style="display: none;">
+                <div class="input-tabs">
+                    <button class="tab-btn active" data-tab="google">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                            <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                            <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                            <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                        </svg>
+                        Google Calendar
+                    </button>
+                    <button class="tab-btn" data-tab="ical">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z" fill="#555"/>
+                        </svg>
+                        Apple Calendar / iCal
+                    </button>
+                </div>
+
+                <div class="tab-content active" id="google-content">
+                    <div class="input-group">
+                        <label for="google-calendar-id">Google Calendar ID</label>
+                        <input type="text" id="google-calendar-id" placeholder="e.g., your.email@gmail.com or 'primary'">
+                        <p class="hint">Use 'primary' for your main calendar, or enter a public calendar ID</p>
+                    </div>
+                    <div class="input-group">
+                        <label for="google-api-key">Google API Key</label>
+                        <input type="password" id="google-api-key" placeholder="Enter your Google API key">
+                        <p class="hint">Get a free API key from <a href="https://console.cloud.google.com/" target="_blank">Google Cloud Console</a></p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="ical-content">
+                    <div class="input-group">
+                        <label for="ical-url">Calendar URL (.ics file or webcal://)</label>
+                        <input type="url" id="ical-url" placeholder="https://calendar.example.com/calendar.ics or webcal://...">
+                        <p class="hint">For Apple Calendar: System Settings → Calendar → Sync, then right-click calendar → Export</p>
+                    </div>
+                    <div class="input-group">
+                        <label for="ical-file">Or upload an .ics file</label>
+                        <input type="file" id="ical-file" accept=".ics">
+                    </div>
+                </div>
+
+                <button id="load-calendar" class="load-btn">
+                    <span>Load Calendar</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z" fill="currentColor"/>
+                    </svg>
+                </button>
+                
+                <button class="back-btn" id="back-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Back to Sign In
+                </button>
+            </section>
+
+            <section class="events-section" id="events-section">
+                <div class="events-header">
+                    <div class="header-left">
+                        <h2>Upcoming Events</h2>
+                        <span class="calendar-name" id="calendar-name"></span>
+                    </div>
+                    <div class="header-right">
+                        <div class="filter-controls">
+                            <select id="time-filter">
+                                <option value="all">All events</option>
+                                <option value="week">This week</option>
+                                <option value="month">This month</option>
+                            </select>
+                        </div>
+                        <button class="logout-btn" id="logout-btn" style="display: none;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/>
+                            </svg>
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+                <div class="events-list" id="events-list">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <p>Sign in above to automatically load your calendars</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Timezone: <span id="timezone">Detecting...</span></p>
+        </footer>
+    </div>
+
+    <!-- Apple Sign In Modal -->
+    <div class="modal" id="apple-modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Connect Apple Calendar</h3>
+            <p>Apple doesn't provide a direct calendar API for third-party apps. Here are your options:</p>
+            
+            <div class="apple-options">
+                <div class="apple-option">
+                    <h4>Option 1: Export from Apple Calendar</h4>
+                    <ol>
+                        <li>Open Calendar app on Mac</li>
+                        <li>Right-click on your calendar</li>
+                        <li>Select "Export..."</li>
+                        <li>Upload the .ics file below</li>
+                    </ol>
+                </div>
+                
+                <div class="apple-option">
+                    <h4>Option 2: iCloud Web Calendar</h4>
+                    <ol>
+                        <li>Go to <a href="https://www.icloud.com/calendar" target="_blank">iCloud Calendar</a></li>
+                        <li>Click the share icon next to your calendar</li>
+                        <li>Copy the public link</li>
+                        <li>Paste it in the field below</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="apple-ical-url">iCloud Calendar URL or Upload .ics</label>
+                <input type="url" id="apple-ical-url" placeholder="https://icloud.calndr.link/...">
+            </div>
+            
+            <div class="file-upload-area" id="apple-file-drop">
+                <input type="file" id="apple-ical-file" accept=".ics" hidden>
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/>
+                </svg>
+                <p>Drop .ics file here or click to upload</p>
+            </div>
+            
+            <button class="close-modal" id="close-apple-modal">Continue with Google</button>
+        </div>
+    </div>
+
+    <!-- Google OAuth Config Modal -->
+    <div class="modal" id="config-modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Setup Google Calendar Access</h3>
+            <p>To automatically load your calendars, you need to configure OAuth.</p>
+            
+            <div class="input-group">
+                <label for="client-id">Google OAuth Client ID</label>
+                <input type="text" id="client-id" placeholder="xxxxxxxxxxxxx.apps.googleusercontent.com">
+                <p class="hint">Get one from <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Google Cloud Console</a></p>
+            </div>
+            
+            <div class="config-steps">
+                <h4>How to get a Client ID:</h4>
+                <ol>
+                    <li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Google Cloud Console</a></li>
+                    <li>Create OAuth 2.0 Client ID credentials</li>
+                    <li>Set redirect URI to: <code>http://localhost:5500</code> or your hosted URL</li>
+                    <li>Copy the Client ID and paste above</li>
+                </ol>
+            </div>
+            
+            <button class="save-config" id="save-config">Save & Continue</button>
+            <button class="skip-config" id="skip-config">Use Manual Entry Instead</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
